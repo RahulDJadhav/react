@@ -1,86 +1,79 @@
-# Elementor-like Plugin & Socket System
+# React Elementor-like Page Builder
 
-A modular plugin architecture with event-driven communication, similar to Elementor's system.
+A modern React-based page builder with drag & drop functionality, similar to Elementor.
 
-## Core Features
+## 🚀 Quick Start
 
-- **Plugin Manager**: Register and manage plugins with lifecycle hooks
-- **Socket System**: Event-driven communication between plugins
-- **Widget Registry**: Manage UI components with categories and controls
-- **Hook System**: WordPress-style actions and filters
-- **Modular Architecture**: Easy to extend and customize
-
-## Quick Start
-
-```javascript
-import ElementorSystem from './src/core/ElementorSystem.js';
-import TextWidgetPlugin from './src/examples/TextWidgetPlugin.js';
-
-const elementor = new ElementorSystem();
-elementor.registerPlugin('TextWidget', TextWidgetPlugin);
-elementor.init();
+```bash
+cd react-elementor
+npm start
 ```
 
-## Creating a Plugin
+## 📁 Project Structure
 
-```javascript
-import BasePlugin from './src/core/BasePlugin.js';
-
-class MyPlugin extends BasePlugin {
-  registerWidgets() {
-    this.pluginManager.widgetRegistry.register('my-widget', {
-      title: 'My Widget',
-      category: 'custom',
-      component: MyWidgetComponent,
-      controls: {
-        text: { type: 'text', label: 'Text', default: 'Hello' }
-      }
-    });
-  }
-
-  registerHooks() {
-    this.addAction('my:action', (data) => {
-      console.log('Action triggered:', data);
-    });
-  }
-}
+```
+react-elementor/
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── ElementorEditor.js    # Main editor component
+│   │   ├── WidgetsPanel.js       # Left sidebar with widgets
+│   │   ├── Canvas.js             # Center editing area
+│   │   └── PropertiesPanel.js    # Right sidebar with controls
+│   ├── widgets/
+│   │   └── index.js              # All widget components & registry
+│   ├── App.js                    # Root component
+│   ├── App.css                   # Global styles
+│   └── index.js                  # React entry point
+├── package.json
+└── README.md
 ```
 
-## Socket Communication
+## ✨ Features
 
-```javascript
-// Plugin A emits event
-pluginA.emit('data:updated', { value: 'new data' });
+- **Drag & Drop Interface** - Like Elementor
+- **Live Preview** - Real-time editing
+- **Rich Widgets** - Text, Images, Buttons, Tabs, Product Cards
+- **Advanced Controls** - Typography, spacing, colors, effects
+- **Publish Mode** - Clean preview without editor interface
+- **Responsive Design** - Works on all devices
 
-// Plugin B listens for event
-pluginB.on('data:updated', (data) => {
-  console.log('Received:', data.value);
-});
-```
+## 🎯 Available Widgets
 
-## Hook System
+### Text & Headings
+- Text Editor (with rich formatting)
+- Headings H1-H6
 
-```javascript
-// Add action hook
-elementor.pluginManager.addHook('widget:render', (widget) => {
-  console.log('Widget rendering:', widget.name);
-});
+### Basic Elements  
+- Button (customizable)
+- Image (with filters & alignment)
 
-// Trigger action
-elementor.pluginManager.doAction('widget:render', widget);
+### Advanced
+- Tabs (add/remove/edit)
 
-// Add filter hook
-elementor.pluginManager.addHook('content:filter', (content) => {
-  return content.toUpperCase();
-});
+### E-Commerce
+- Product Card (Flipkart-style)
 
-// Apply filter
-const filtered = elementor.pluginManager.applyFilters('content:filter', 'hello');
-```
+### Layout
+- Spacer
+- Divider
 
-## Architecture
+## 🛠️ Usage
 
-- `src/core/` - Core system files
-- `src/plugins/` - Custom plugins
-- `src/widgets/` - Widget components
-- `src/examples/` - Usage examples
+1. **Start the app**: `npm start`
+2. **Drag widgets** from left panel to canvas
+3. **Click elements** to select and edit
+4. **Customize** in right properties panel
+5. **Publish** to see clean preview
+
+## 🎨 Widget Controls
+
+Each widget has extensive customization options:
+- Typography (font, size, weight, style)
+- Colors and backgrounds
+- Spacing and alignment
+- Borders and effects
+- Responsive settings
+
+Perfect for building landing pages, websites, and web applications with a visual editor!

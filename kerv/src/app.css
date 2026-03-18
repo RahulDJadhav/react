@@ -1,0 +1,477 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0.75rem 0 1.25rem;
+  opacity: 0.85;
+}
+
+.ytShell {
+  width: min(92vw, 1180px);
+  margin: 0 auto;
+}
+
+.ytTopRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ytUploadLabel {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.ytBack {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.18);
+  color: inherit;
+  cursor: pointer;
+}
+
+.ytGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.ytCard {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 14px;
+  padding: 10px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.ytCard:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.ytThumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: radial-gradient(1200px 500px at 30% 20%, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.ytPlayIcon {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 38px;
+  height: 26px;
+  border-radius: 10px;
+  background: rgba(255, 45, 45, 0.85);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.ytPlayIcon::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 7px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 10px solid rgba(255, 255, 255, 0.95);
+}
+
+.ytCardTitle {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.ytCardMeta {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.ytWatch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+  align-items: start;
+}
+
+.ytPlayerCol {
+  display: grid;
+  gap: 12px;
+  justify-items: stretch;
+}
+
+.ytSideCol {
+  display: grid;
+  gap: 10px;
+}
+
+.ytSideHint {
+  font-size: 12px;
+  opacity: 0.72;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.18);
+  text-align: left;
+}
+
+.card {
+  padding: 2em;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.videoStage {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0f;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.videoStage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.videoStage:fullscreen .productTray {
+  max-height: calc(100vh - 24px);
+}
+
+.hotspotOverlayRoot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hotspotCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hotspotClickTarget {
+  position: absolute;
+  pointer-events: auto;
+  background: rgba(255, 45, 45, 0.06);
+  border: 2px solid var(--hotspotColor, #ff2d2d);
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5) inset,
+    0 0 18px rgba(255, 45, 45, 0.55);
+  animation: hotspotPulse 1.2s ease-in-out infinite;
+  padding: 0;
+  overflow: visible;
+}
+
+.hotspotClickTarget:hover {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5) inset,
+    0 0 26px rgba(255, 45, 45, 0.75);
+}
+
+.hotspotBadge {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(220px, calc(100% - 16px));
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(0, 0, 0, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.hotspotBadgeImg {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.06);
+  flex: 0 0 auto;
+}
+
+.hotspotBadgeText {
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+}
+
+.videoHud {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  pointer-events: none;
+}
+
+.videoHudText {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(250, 247, 247, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.videoLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  opacity: 0.85;
+  pointer-events: none;
+  background: radial-gradient(1000px 500px at 50% 60%,
+      rgba(255, 255, 255, 0.06),
+      rgba(0, 0, 0, 0));
+}
+
+.videoError {
+  position: absolute;
+  inset: 16px;
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 50%, rgba(0, 0, 0, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.videoErrorTitle {
+  font-weight: 700;
+}
+
+.videoErrorBody {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.productTray {
+  width: 100%;
+  max-height: 540px;
+  overflow: auto;
+  border-radius: 14px;
+  background: rgb(240, 240, 240);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.2) inset,
+    0 18px 45px rgba(0, 0, 0, 0.35);
+  padding: 12px;
+  text-align: left;
+  backdrop-filter: blur(8px);
+}
+
+.productTray.isOverlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: min(300px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+}
+
+.productTray.isSide {
+  position: static;
+}
+
+.productTrayHeader {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.92;
+  margin-bottom: 10px;
+}
+
+.productTrayList {
+  display: grid;
+  gap: 10px;
+}
+
+.productTrayItem {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.22);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.productTrayItem:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.productTrayImg {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.productTrayImgFallback {
+  background: rgba(255, 45, 45, 0.05);
+  border: 2px solid #ff2d2d;
+}
+
+.productTrayText {
+  display: grid;
+  gap: 4px;
+}
+
+.productTrayLabel {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.productTraySub {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+@media (max-width: 860px) {
+  .ytGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ytWatch {
+    grid-template-columns: 1fr;
+  }
+
+  .ytPlayerCol {
+    justify-items: stretch;
+  }
+
+  .productTray {
+    max-height: 320px;
+  }
+}
+
+button:not([class]) {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:not([class]):hover {
+  border-color: #646cff;
+}
+
+button:not([class]):focus,
+button:not([class]):focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+
+  a:hover {
+    color: #747bff;
+  }
+
+  button {
+    background-color: #f9f9f9;
+  }
+}

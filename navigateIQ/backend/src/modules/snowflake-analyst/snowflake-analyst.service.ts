@@ -21,10 +21,18 @@ export class SnowflakeAnalystService implements OnModuleInit, OnModuleDestroy {
   private connectionTimeout = 30 * 60 * 1000; // 30 minutes
 
   async onModuleInit() {
-    await Promise.all([
-      this.initializeConnection(),
-      this.loadSemanticModel()
-    ]);
+    try {
+      await Promise.all([
+        this.initializeConnection(),
+        this.loadSemanticModel()
+      ]);
+    } catch (error) {
+      console.error('Failed to initialize Snowflake service:', error.message);
+      // Don't throw error to prevent app crash - service will handle errors gracefully
+      if (error.message?.includes('free trial has ended')) {
+        console.warn('Snowflake free trial has ended. Service will operate in limited mode.');
+      }
+    }
   }
 
   async onModuleDestroy() {
@@ -134,6 +142,15 @@ export class SnowflakeAnalystService implements OnModuleInit, OnModuleDestroy {
       this.connection.connect((err) => {
         if (err) {
           console.error('Failed to initialize Snowflake connection:', err);
+          
+          // Check if it's a free trial ended error
+          if (err.message?.includes('free trial has ended')) {
+            console.warn('Snowflake free trial has ended. Please add billing information.');
+            // Don't retry for billing issues
+            reject(err);
+            return;
+          }
+          
           this.connectionRetryCount++;
           
           if (this.connectionRetryCount < this.maxRetries) {
@@ -216,6 +233,13 @@ export class SnowflakeAnalystService implements OnModuleInit, OnModuleDestroy {
 
   async ask(prompt: string, executeQuery: boolean = true) {
     try {
+      // Check if connection is available
+      if (!this.connection) {
+        throw new InternalServerErrorException(
+          'Snowflake service is not available. Please check your Snowflake configuration and billing status.'
+        );
+      }
+      
       const token = await this.generateJwt();
 
       const url = `https://${this.cfg.account}.snowflakecomputing.com/api/v2/cortex/analyst/message`;
@@ -280,6 +304,14 @@ export class SnowflakeAnalystService implements OnModuleInit, OnModuleDestroy {
       return parsedResponse;
     } catch (error) {
       const errorMessage = error.response?.data?.message || error.message || 'Cortex Analyst request failed';
+      
+      // Handle specific billing/trial errors
+      if (errorMessage.includes('free trial has ended') || errorMessage.includes('suspended')) {
+        throw new InternalServerErrorException(
+          'Snowflake free trial has ended. Please add billing information to continue using the service.'
+        );
+      }
+      
       throw new InternalServerErrorException(errorMessage);
     }
   }

@@ -62,7 +62,7 @@ function DragDropComponent() {
   return (
     <div className="app">
       <div className="canvas-area">
-        <h2>Canvas Area (80%)</h2>
+        <h2>Canvas Area</h2>
         <div className="grid-container">
           {[1, 2, 3, 4].map(id => (
             <div
@@ -93,7 +93,7 @@ function DragDropComponent() {
       </div>
 
       <div className="options-panel">
-        <h2>Options (20%)</h2>
+        <h2>Options</h2>
         <div className="image-options">
           <h3>Images</h3>
           <div className="upload-section">

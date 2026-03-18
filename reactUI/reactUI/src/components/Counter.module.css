@@ -1,0 +1,29 @@
+.counter {
+  margin: 20px auto;
+  
+}
+
+h1 {
+  color: rgb(247, 245, 245);
+  font-size: 60px;
+  font-weight: bold;
+  margin: 20px 0;
+  background-color: #587085;
+  width: 200px;
+  text-align: center;
+  padding: 10px;
+  margin-left: 20px;
+}
+
+button{
+  background-color: #4e82af;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px;
+  font-weight: bold;
+  border: none;
+  outline: none;
+  margin-left: 20px;
+}

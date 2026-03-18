@@ -472,12 +472,67 @@
   transition: all 0.2s ease;
   float: right;
   margin-top: 8px;
+  margin-right: 8px;
   text-decoration: underline;
 }
 
 .tech-insights-inline-btn:hover {
   background: rgba(99, 102, 241, 0.15);
   text-decoration: underline;
+}
+
+.chart-visualization-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 8px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  float: right;
+}
+
+.chart-visualization-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.chart-visualization-btn i {
+  font-size: 10px;
+}
+
+.chart-modal {
+  max-width: 900px;
+  width: 95%;
+  max-height: 90vh;
+}
+
+.auto-chart-section {
+  margin-top: 16px;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.inline-chart-container {
+  background: white;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  margin: 12px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.inline-chart-container .chart-container {
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 

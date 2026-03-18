@@ -19,7 +19,7 @@ export class ChatController {
     description: 'Bad Request - Invalid input data' 
   })
   async ask(@Body() body: ChatDto) {
-    return this.chatService.processMessage(body.message);
+    return this.chatService.processMessage(body.message, body.sessionId, body.conversationHistory);
   }
 
   @Post('ask/stream')
@@ -44,7 +44,7 @@ export class ChatController {
     
     try {
       // Process with streaming
-      const streamGenerator = this.chatService.processMessageStream(body.message);
+      const streamGenerator = this.chatService.processMessageStream(body.message, body.sessionId, body.conversationHistory);
       
       // Send each chunk as Server-Sent Event
       for await (const chunk of streamGenerator) {
